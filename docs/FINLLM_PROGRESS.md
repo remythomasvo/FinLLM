@@ -1,7 +1,7 @@
 # FinLLM — Development Progress
 
 **Status:** Weeks 1–3 completed (market-data preparation, baseline models, and tree-based model evaluation)  
-**Last updated:** November 26, 2026  
+**Last updated:** December 21, 2026<br>
 **Repository:** [remythomasvo/FinLLM](https://github.com/remythomasvo/FinLLM)
 
 ## Project overview
@@ -50,7 +50,7 @@ y = model_data["target"].astype(int)
 - Generated class predictions and estimated probabilities on the validation set.
 - Evaluated accuracy and compared against an always-up baseline.
 - Inspected the validation confusion matrix and class precision, recall, and F1 scores.
-- Documented model results in the notebook; the conversation indicates a GitHub commit was being prepared, but the final Week 2 commit itself was not independently verified.
+- Saved the [logistic regression notebook](../notebooks/02_logistic_regression.ipynb) with its validation results.
 
 ### Data split
 
@@ -60,7 +60,7 @@ y = model_data["target"].astype(int)
 | Validation | 405 | Evaluate and compare candidate models |
 | Test | 407 | Reserved for final out-of-sample evaluation |
 
-These counts include the two intentionally omitted boundary rows.
+These counts exclude the two boundary rows. The three segments contain 2,706 of the original 2,708 rows.
 
 ### Initial validation results
 
@@ -104,8 +104,8 @@ These counts include the two intentionally omitted boundary rows.
 
 | Model | Accuracy | Macro-F1 | Balanced accuracy |
 | --- | ---: | ---: | ---: |
-| Always-up baseline | **55.56%** | — | — |
-| Logistic regression | **55.31%** | — | — |
+| Always-up baseline | **55.56%** | **0.3571** | **0.500** |
+| Logistic regression | **55.31%** | **0.4235** | **0.507** |
 | Random Forest | **54.32%** | **0.4308** | **0.500** |
 | XGBoost | **54.57%** | **0.4889** | **0.515** |
 
@@ -132,24 +132,15 @@ Confusion matrices use rows for actual classes and columns for predicted classes
 - The results suggest **limited predictive signal** from the current features and model setup. They do not establish useful predictive performance or profitability.
 - Validation was used for model comparison only. The final test set remains reserved for a later out-of-sample evaluation.
 
-## Repository structure
+## Project files
 
-```text
-FinLLM/
-├── README.md
-├── .gitignore
-├── LICENSE
-├── data/
-│   ├── .gitkeep
-│   └── nvda_features.csv
-└── notebooks/
-    ├── 01_market_data.ipynb
-    └── 02_logistic_regression.ipynb  # created in Colab; verify GitHub commit
-```
+- [Market data and feature engineering](../notebooks/01_market_data.ipynb)
+- [Processed NVDA data](../data/nvda_features.csv)
+- [Logistic regression and baseline](../notebooks/02_logistic_regression.ipynb)
+- [Random Forest and XGBoost](../notebooks/03_tree_models.ipynb)
 
 ## Next steps — Week 4 and beyond
 
-- [ ] Confirm that the Week 2 logistic-regression notebook is committed to `notebooks/` on GitHub.
 - [ ] Use validation data for model selection; keep the **407-row test set untouched** until final evaluation.
 - [ ] Add stronger market-context features, such as SPY returns, with careful historical alignment.
 - [ ] Integrate **FinBERT** financial news sentiment, using historical headlines with verified publication timestamps.
